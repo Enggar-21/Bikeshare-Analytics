@@ -32,6 +32,7 @@ st.set_page_config(
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
 :root {
     --bg-primary: #0a0a1a;
@@ -52,7 +53,7 @@ st.markdown("""
 }
 
 /* ── Global ── */
-html, body, [class*="st-"] { font-family: 'Inter', sans-serif; }
+html, body, .main { font-family: 'Inter', sans-serif; }
 .main .block-container { padding: 0.8rem 1.5rem 2rem 1.5rem; max-width: 1500px; }
 
 /* ── Animated gradient header ── */
@@ -146,9 +147,10 @@ html, body, [class*="st-"] { font-family: 'Inter', sans-serif; }
     margin: 1.8rem 0 1rem 0; padding-bottom: 0.6rem;
     border-bottom: 1px solid rgba(99,102,241,0.15);
 }
-.section-hdr .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent-1); box-shadow: 0 0 12px var(--glow-purple);
+.section-hdr .icon {
+    font-size: 1.25rem;
+    color: var(--accent-1);
+    text-shadow: 0 0 12px var(--glow-purple);
 }
 
 /* ── Chart containers ── */
@@ -164,18 +166,36 @@ html, body, [class*="st-"] { font-family: 'Inter', sans-serif; }
     box-shadow: 0 4px 30px rgba(99,102,241,0.08);
 }
 
-/* ── Insight boxes ── */
 .insight {
-    background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(6,182,212,0.04));
-    border-left: 3px solid;
-    border-image: linear-gradient(to bottom, var(--accent-1), var(--accent-4)) 1;
-    padding: 1rem 1.3rem;
-    border-radius: 0 12px 12px 0;
-    margin: 0.6rem 0;
-    font-size: 0.88rem; color: var(--text-secondary);
-    line-height: 1.7;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.06));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-left: 5px solid var(--accent-1);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    line-height: 1.8;
+    box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.insight strong { color: var(--text-primary); }
+.insight:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    border-left-color: var(--accent-4);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.08));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px -8px rgba(99, 102, 241, 0.4);
+}
+.insight strong {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
 .insight b { color: var(--accent-3); }
 
 /* ── Tabs ── */
@@ -333,10 +353,10 @@ def load_data():
     })
 
     top_routes = pd.DataFrame({
-        "route": ["Harry Bridges → Embarcadero","SF Caltrain → Steuart","2nd Townsend → Harry Bridges",
-                  "Embarcadero → Steuart","Steuart → 2nd Townsend","Townsend 7th → SF Caltrain",
-                  "Harry Bridges → 2nd Townsend","SF Caltrain 2 → Townsend 7th",
-                  "Embarcadero → Harry Bridges","Market Sansome → 2nd Townsend"],
+        "route": ["Harry Bridges » Embarcadero","SF Caltrain » Steuart","2nd Townsend » Harry Bridges",
+                  "Embarcadero » Steuart","Steuart » 2nd Townsend","Townsend 7th » SF Caltrain",
+                  "Harry Bridges » 2nd Townsend","SF Caltrain 2 » Townsend 7th",
+                  "Embarcadero » Harry Bridges","Market Sansome » 2nd Townsend"],
         "trip_count": [9352,8821,7501,7120,6985,6510,6200,5890,5780,5400],
         "avg_duration_min": [5.2,8.1,7.5,4.8,7.2,6.1,6.8,3.5,4.5,8.0],
     })
@@ -462,7 +482,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
 
 # ─────────────── TAB 1 : TREN ───────────────
 with tab1:
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Tren Penggunaan Bikeshare dari Waktu ke Waktu</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Tren Penggunaan Bikeshare dari Waktu ke Waktu</div>', unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
 
@@ -489,7 +509,7 @@ with tab1:
             title=chart_title("Perjalanan per Tahun", "Tren volume tahunan 2014-2018"),
             yaxis_title="Jumlah Perjalanan",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Monthly: smooth area + duration overlay ──
     with c2:
@@ -509,12 +529,12 @@ with tab1:
             hovertemplate="%{x}: <b>%{y:.1f} min</b><extra></extra>",
         ), secondary_y=True)
         fig.update_layout(**base_layout(
-            legend=dict(orientation="h", y=1.15, x=0, bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11))),
+            legend=dict(orientation="h", y=1.15, x=0.98, xanchor="right", bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11))),
             title=chart_title("Pola Bulanan", "Volume & durasi per bulan"),
         )
         fig.update_yaxes(title_text="Trips", secondary_y=False, gridcolor="rgba(255,255,255,0.04)")
         fig.update_yaxes(title_text="Min", secondary_y=True, gridcolor="rgba(255,255,255,0.03)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     c3, c4 = st.columns(2)
 
@@ -545,7 +565,7 @@ with tab1:
             title=chart_title("Distribusi Jam", "Rush-hour dual peak pattern"),
             xaxis_title="Jam", yaxis_title="Trips",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Daily: lollipop chart ──
     with c4:
@@ -573,21 +593,20 @@ with tab1:
             title=chart_title("Distribusi Hari", "🟣 Weekday &nbsp; 🟡 Weekend"),
             yaxis_title="Trips",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
-    st.markdown("""
-    <div class="insight">
-        <strong>💡 Insight Tren Penggunaan</strong><br>
-        • Pertumbuhan <b>+59%</b> dari 2014 ke 2017 (325K → 519K trips)<br>
-        • Pola <b>dual-peak</b> jam 08:00 & 17:00 menunjukkan dominasi commuter<br>
-        • Musim panas (Jun-Sep) volume <b>2× lipat</b> musim dingin (Des-Feb)<br>
-        • Weekend volume turun tapi durasi <b>+60% lebih panjang</b> (leisure riding)
-    </div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="insight">
+<strong>💡 Insight Tren Penggunaan</strong><br>
+• Pertumbuhan <b>+59%</b> dari 2014 ke 2017 (325K » 519K trips)<br>
+• Pola <b>dual-peak</b> jam 08:00 & 17:00 menunjukkan dominasi commuter<br>
+• Musim panas (Jun-Sep) volume <b>2× lipat</b> musim dingin (Des-Feb)<br>
+• Weekend volume turun tapi durasi <b>+60% lebih panjang</b> (leisure riding)
+</div>""", unsafe_allow_html=True)
 
 
 # ─────────────── TAB 2 : POLA ───────────────
 with tab2:
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Pola & Faktor yang Mempengaruhi Perjalanan</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Pola & Faktor yang Mempengaruhi Perjalanan</div>', unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
 
@@ -615,7 +634,7 @@ with tab2:
         fig.update_layout(**base_layout(),
             title=chart_title("Pelanggan × Durasi", "Sunburst breakdown"),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Donut: duration category ──
     with c2:
@@ -636,7 +655,7 @@ with tab2:
             annotations=[dict(text="<b>56.6%</b><br><span style='font-size:10px;color:#94a3b8'>Singkat</span>",
                               x=0.5, y=0.5, font_size=20, font_color="#10b981", showarrow=False)],
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     c3, c4 = st.columns(2)
 
@@ -658,7 +677,8 @@ with tab2:
             line=dict(color="#f59e0b", width=2.5),
             fillcolor="rgba(245,158,11,0.12)",
         ))
-        fig.update_layout(**base_layout(),
+        fig.update_layout(**base_layout(
+            legend=dict(orientation="h", y=-0.1, x=0.3, bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11))),
             title=chart_title("Weekday vs Weekend", "Radar perbandingan pola"),
             polar=dict(
                 bgcolor="rgba(0,0,0,0)",
@@ -667,9 +687,8 @@ with tab2:
                 angularaxis=dict(gridcolor="rgba(255,255,255,0.06)",
                                  tickfont=dict(size=11, color="#cbd5e1")),
             ),
-            legend=dict(orientation="h", y=-0.1, x=0.3, bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11)),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Subscriber duration comparison (horizontal bars) ──
     with c4:
@@ -686,15 +705,17 @@ with tab2:
             hovertemplate="<b>%{y}</b><br>Durasi: %{x:.1f} min<extra></extra>",
             width=0.5,
         ))
-        fig.update_layout(**base_layout(margin=dict(l=120, r=80, t=55, b=40)),
+        fig.update_layout(**base_layout(
+            margin=dict(l=120, r=80, t=55, b=40),
+            yaxis=dict(gridcolor="rgba(0,0,0,0)", showline=False)
+            ),
             title=chart_title("Durasi per Tipe", "Customer 2.3× lebih lama dari Subscriber"),
             xaxis_title="Menit",
-            yaxis=dict(gridcolor="rgba(0,0,0,0)", showline=False),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Full-width heatmap: hour × day ──
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Heatmap Intensitas: Jam × Hari</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Heatmap Intensitas: Jam × Hari</div>', unsafe_allow_html=True)
 
     hm = data["heatmap"]
     day_order = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"]
@@ -705,33 +726,34 @@ with tab2:
         y=pivot.index.tolist(),
         colorscale=[[0,"#0a0a1a"],[0.3,"#4c1d95"],[0.6,"#7c3aed"],[0.85,"#06b6d4"],[1,"#22d3ee"]],
         hoverongaps=False, showscale=True,
-        colorbar=dict(title="Trips", tickfont=dict(color="#94a3b8"), titlefont=dict(color="#94a3b8"),
+        colorbar=dict(title=dict(text="Trips", font=dict(color="#94a3b8")), tickfont=dict(color="#94a3b8"),
                       bordercolor="rgba(0,0,0,0)", bgcolor="rgba(0,0,0,0)"),
         hovertemplate="<b>%{y} %{x}</b><br>Trips: %{z:,.0f}<extra></extra>",
     ))
-    fig.update_layout(**base_layout(margin=dict(l=60, r=20, t=55, b=45)),
-        title=chart_title("Heatmap Penggunaan", "Pola commuter vs leisure terlihat jelas"),
-        height=350,
+    fig.update_layout(**base_layout(
+        margin=dict(l=60, r=20, t=55, b=45),
         xaxis=dict(side="bottom", dtick=2, gridcolor="rgba(0,0,0,0)", showline=False,
                    zerolinecolor="rgba(0,0,0,0)"),
         yaxis=dict(gridcolor="rgba(0,0,0,0)", showline=False, autorange="reversed",
                    zerolinecolor="rgba(0,0,0,0)"),
+        ),
+        title=chart_title("Heatmap Penggunaan", "Pola commuter vs leisure terlihat jelas"),
+        height=350,
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
-    st.markdown("""
-    <div class="insight">
-        <strong>💡 Insight Pola Perjalanan</strong><br>
-        • <b>Customer</b> (57.3%) berdurasi rata-rata <b>22.5 menit</b> — pola wisatawan/casual<br>
-        • <b>Subscriber</b> (42.7%) berdurasi <b>9.8 menit</b> — commuter efisien<br>
-        • Heatmap menunjukkan <b>rush-hour Weekday</b> sangat kontras dengan <b>midday Weekend</b><br>
-        • 56.6% perjalanan &lt;10 menit — bikeshare sebagai <b>last-mile transportation</b>
-    </div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="insight">
+<strong>💡 Insight Pola Perjalanan</strong><br>
+• <b>Customer</b> (57.3%) berdurasi rata-rata <b>22.5 menit</b> — pola wisatawan/casual<br>
+• <b>Subscriber</b> (42.7%) berdurasi <b>9.8 menit</b> — commuter efisien<br>
+• Heatmap menunjukkan <b>rush-hour Weekday</b> sangat kontras dengan <b>midday Weekend</b><br>
+• 56.6% perjalanan &lt;10 menit — bikeshare sebagai <b>last-mile transportation</b>
+</div>""", unsafe_allow_html=True)
 
 
 # ─────────────── TAB 3 : STASIUN ───────────────
 with tab3:
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Disparitas & Pola Penggunaan Stasiun</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Disparitas & Pola Penggunaan Stasiun</div>', unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
 
@@ -753,7 +775,7 @@ with tab3:
             title=chart_title("Top 10 Keberangkatan", "Stasiun start paling populer"),
             height=450, xaxis_title="Trips",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Top End Stations ──
     with c2:
@@ -773,10 +795,10 @@ with tab3:
             title=chart_title("Top 10 Tujuan", "Stasiun end paling populer"),
             height=450, xaxis_title="Trips",
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # ── Top Routes: treemap ──
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Rute Terpopuler</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Rute Terpopuler</div>', unsafe_allow_html=True)
 
     tr = data["top_routes"]
     fig = px.treemap(tr, path=["route"], values="trip_count",
@@ -792,24 +814,23 @@ with tab3:
     fig.update_layout(**base_layout(margin=dict(l=10, r=10, t=55, b=10)),
         title=chart_title("Treemap Rute", "Ukuran = volume, warna = durasi rata-rata"),
         height=420,
-        coloraxis_colorbar=dict(title="Durasi (min)", tickfont=dict(color="#94a3b8"),
-                                 titlefont=dict(color="#94a3b8")),
+        coloraxis_colorbar=dict(title=dict(text="Durasi (min)", font=dict(color="#94a3b8")),
+                                 tickfont=dict(color="#94a3b8")),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
-    st.markdown("""
-    <div class="insight">
-        <strong>💡 Insight Stasiun</strong><br>
-        • <b>SF Caltrain</b> mendominasi start & end — hub integrasi kereta + sepeda<br>
-        • <b>Harry Bridges Plaza (Ferry Building)</b> — wisata + commuter hub<br>
-        • Rute populer berdurasi <b>3-8 menit</b> → short commute connections<br>
-        • Treemap menunjukkan <b>konsentrasi ekstrem</b> di Financial District
-    </div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="insight">
+<strong>💡 Insight Stasiun</strong><br>
+• <b>SF Caltrain</b> mendominasi start & end — hub integrasi kereta + sepeda<br>
+• <b>Harry Bridges Plaza (Ferry Building)</b> — wisata + commuter hub<br>
+• Rute populer berdurasi <b>3-8 menit</b> » short commute connections<br>
+• Treemap menunjukkan <b>konsentrasi ekstrem</b> di Financial District
+</div>""", unsafe_allow_html=True)
 
 
 # ─────────────── TAB 4 : STATISTIK ───────────────
 with tab4:
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Statistik Deskriptif & Ringkasan Temuan</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Statistik Deskriptif & Ringkasan Temuan</div>', unsafe_allow_html=True)
 
     # ── Descriptive stats ──
     st.markdown("#### 📋 Statistik Deskriptif (Data Bersih 2014-2018)")
@@ -821,11 +842,11 @@ with tab4:
                 {"selector":"th","props":[("background","#1e1b4b"),("color","#a78bfa"),
                                            ("border-bottom","2px solid rgba(99,102,241,0.3)")]},
             ]),
-        use_container_width=True,
+        width="stretch",
     )
 
     # ── Yearly composition: stacked area ──
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Komposisi Pelanggan per Tahun</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Komposisi Pelanggan per Tahun</div>', unsafe_allow_html=True)
 
     ys = data["yearly_sub"][(data["yearly_sub"]["year"]>=year_range[0])&(data["yearly_sub"]["year"]<=year_range[1])]
     fig = go.Figure()
@@ -835,59 +856,39 @@ with tab4:
         fig.add_trace(go.Scatter(
             x=ys[mask]["year"].astype(str), y=ys[mask]["total_trips"],
             name=stype, mode="lines", stackgroup="one",
-            line=dict(color=color, width=2.5),
+            line=dict(color=color, width=2.5, shape="spline"),
             fillcolor=fill,
             hovertemplate=f"<b>{stype}</b><br>%{{x}}: %{{y:,.0f}}<extra></extra>",
         ))
     fig.update_layout(**base_layout(
-        legend=dict(orientation="h", y=1.12, x=0, bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11))),
+        legend=dict(orientation="h", y=1.15, x=0.98, xanchor="right", bgcolor="rgba(0,0,0,0)", bordercolor="rgba(0,0,0,0)", font=dict(size=11))),
         title=chart_title("Evolusi Customer vs Subscriber", "Stacked area — pergeseran komposisi"),
         yaxis_title="Trips", xaxis_title="Tahun",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── Key findings ──
-    st.markdown('<div class="section-hdr"><span class="dot"></span>Ringkasan Temuan Utama</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-hdr"><span class="material-icons icon">keyboard_double_arrow_right</span>Ringkasan Temuan Utama</div>', unsafe_allow_html=True)
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2 = st.columns(2)
     with c1:
-        st.markdown("""
-        <div class="insight">
-            <strong>📈 Tren Penggunaan</strong><br><br>
-            • Pertumbuhan <b>+59%</b> (2014→2017)<br>
-            • Penurunan 2018 → perubahan sistem<br>
-            • Pola musiman: <b>Jun-Sep</b> puncak<br>
-            • Dual-peak: <b>08:00</b> & <b>17:00</b><br>
-            • Weekend ≠ Weekday pattern
-        </div>""", unsafe_allow_html=True)
+        st.markdown("""<div class="insight">
+<strong>📈 Tren Penggunaan</strong><br><br>
+• Pertumbuhan <b>+59%</b> (2014»2017)<br>
+• Penurunan 2018 » perubahan sistem<br>
+• Pola musiman: <b>Jun-Sep</b> puncak<br>
+• Dual-peak: <b>08:00</b> & <b>17:00</b><br>
+• Weekend ≠ Weekday pattern
+</div>""", unsafe_allow_html=True)
     with c2:
-        st.markdown("""
-        <div class="insight">
-            <strong>🔍 Pola Perjalanan</strong><br><br>
-            • <b>Customer 57.3%</b>: leisure, durasi panjang<br>
-            • <b>Subscriber 42.7%</b>: commuter efisien<br>
-            • Median durasi: <b>9 menit</b><br>
-            • Weekend durasi <b>+60%</b> vs weekday<br>
-            • 56.6% perjalanan &lt;10 menit
-        </div>""", unsafe_allow_html=True)
-    with c3:
-        st.markdown("""
-        <div class="insight">
-            <strong>🏛️ Stasiun & Rekomendasi</strong><br><br>
-            • <b>Caltrain</b> = multimodal hub #1<br>
-            • 10× disparitas pusat vs pinggiran<br>
-            • <b>96.93%</b> one-way trips<br>
-            • 🎯 Tingkatkan kapasitas hub<br>
-            • 🎯 Redistribusi saat rush hour
-        </div>""", unsafe_allow_html=True)
+        st.markdown("""<div class="insight">
+<strong>🔍 Pola Perjalanan</strong><br><br>
+• <b>Customer 57.3%</b>: leisure, durasi panjang<br>
+• <b>Subscriber 42.7%</b>: commuter efisien<br>
+• Median durasi: <b>9 menit</b><br>
+• Weekend durasi <b>+60%</b> vs weekday<br>
+• 56.6% perjalanan &lt;10 menit
+</div>""", unsafe_allow_html=True)
 
 
-# ═══════════════════════════════════════════════════════
-#                     FOOTER
-# ═══════════════════════════════════════════════════════
-st.markdown("""
-<div class="footer">
-    🚲 SF Bikeshare Analytics Dashboard &nbsp;•&nbsp; UAS Analisis Data Berbasis Cloud &nbsp;•&nbsp;
-    BigQuery Public Dataset &nbsp;•&nbsp; Built with Streamlit + Plotly
-</div>
-""", unsafe_allow_html=True)
+
